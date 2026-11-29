@@ -91,6 +91,19 @@ function wp_lemon_loaded()
 add_action('parent_loaded', __NAMESPACE__ . '\\wp_lemon_loaded');
 
 /**
+ * Register this plugin in the wp-lemon diagnostics.
+ *
+ * @return void
+ */
+function register_diagnostics()
+{
+	if (method_exists(\WP_Lemon\Classes\Diagnostics::class, 'register_plugin')) {
+		\WP_Lemon\Classes\Diagnostics::register_plugin('lemon-woo', LEMON_WOO_VERSION);
+	}
+}
+add_action('after_setup_theme', __NAMESPACE__ . '\\register_diagnostics');
+
+/**
  * Prevent plugin updates when the required theme version is unavailable.
  *
  * @param mixed                $response   Existing upgrader pre-install response.
